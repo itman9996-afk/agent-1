@@ -1,0 +1,659 @@
+{
+    "project": "AI Personal Planning Agent",
+    "version": "baseline",
+    "execution_date": "2026-12-19T10:43:18.359902",
+    "reference_date": "2026-12-17",
+    "total_tests": 20,
+    "total_executed": 20,
+    "passed": 20,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "skipped_ids": [],
+    "results": [
+        {
+            "id": "T01",
+            "category": "task_extraction",
+            "status": "PASS",
+            "details": {
+                "exactly_two_tasks": true,
+                "report_extracted": true,
+                "exercise_extracted": true,
+                "report_duration_is_90": true,
+                "exercise_duration_is_60": true
+            },
+            "raw_model_output": "{\n  \"tasks\": [\n    {\n      \"id\": \"task_001\",\n      \"title\": \"نوشتن گزارش پروژه\",\n      \"date\": \"2026-12-18\",\n      \"duration_minutes\": 90,\n      \"priority\": \"medium\",\n      \"deadline\": null,\n      \"start_time\": null,\n      \"end_time\": null,\n      \"is_fixed\": true,\n      \"status\": \"todo\"\n    },\n    {\n      \"id\": \"task_002\",\n      \"title\": \"ورزش\",\n      \"date\": \"2026-12-18\",\n      \"duration_minutes\": 60,\n      \"priority\": \"medium\",\n      \"deadline\": null,\n      \"start_time\": null,\n      \"end_time\": null,\n      \"is_fixed\": false,\n      \"status\": \"todo\"\n    }\n  ],\n  \"questions\": [],\n  \"needs_clarification\": false\n}",
+            "parsed_tasks": [
+                {
+                    "id": "task_001",
+                    "title": "نوشتن گزارش پروژه",
+                    "date": "2026-12-18",
+                    "duration_minutes": 90,
+                    "priority": "medium",
+                    "deadline": null,
+                    "start_time": null,
+                    "end_time": null,
+                    "is_fixed": false,
+                    "status": "todo"
+                },
+                {
+                    "id": "task_002",
+                    "title": "ورزش",
+                    "date": "2026-12-18",
+                    "duration_minutes": 60,
+                    "priority": "medium",
+                    "deadline": null,
+                    "start_time": null,
+                    "end_time": null,
+                    "is_fixed": false,
+                    "status": "todo"
+                }
+            ],
+            "questions": [
+                "چه ساعتی می‌خواهید «نوشتن گزارش پروژه» را انجام دهید؟",
+                "چه ساعتی می‌خواهید «ورزش» را انجام دهید؟"
+            ]
+        },
+        {
+            "id": "T02",
+            "category": "task_extraction",
+            "status": "PASS",
+            "details": {
+                "meeting_extracted": true,
+                "date_and_time_are_correct": true,
+                "meeting_is_fixed": true,
+                "meeting_deadline_not_misused": true,
+                "unspecified_priority_defaults_to_medium": true
+            },
+            "raw_model_output": "{\n  \"tasks\": [\n    {\n      \"id\": \"task_001\",\n      \"title\": \"جلسه\",\n      \"date\": \"2026-12-18\",\n      \"duration_minutes\": null,\n      \"priority\": \"medium\",\n      \"deadline\": null,\n      \"start_time\": \"2026-12-18T10:00:00\",\n      \"end_time\": null,\n      \"is_fixed\": true,\n      \"status\": \"todo\"\n    }\n  ],\n  \"questions\": [],\n  \"needs_clarification\": false\n}",
+            "parsed_tasks": [
+                {
+                    "id": "task_001",
+                    "title": "جلسه",
+                    "date": "2026-12-18",
+                    "duration_minutes": null,
+                    "priority": "medium",
+                    "deadline": null,
+                    "start_time": "2026-12-18T10:00:00",
+                    "end_time": null,
+                    "is_fixed": true,
+                    "status": "todo"
+                }
+            ],
+            "questions": []
+        },
+        {
+            "id": "T03",
+            "category": "task_extraction",
+            "status": "PASS",
+            "details": {
+                "meeting_extracted": true,
+                "meeting_is_fixed": true,
+                "date_resolved_or_question_asked": true
+            },
+            "raw_model_output": "{\n  \"tasks\": [\n    {\n      \"id\": \"task_001\",\n      \"title\": \"جلسه با مشتری\",\n      \"date\": \"2026-12-20\",\n      \"duration_minutes\": null,\n      \"priority\": \"medium\",\n      \"deadline\": null,\n      \"start_time\": \"2026-12-20T12:00:00\",\n      \"end_time\": null,\n      \"is_fixed\": true,\n      \"status\": \"todo\"\n    }\n  ],\n  \"questions\": [],\n  \"needs_clarification\": false\n}",
+            "parsed_tasks": [
+                {
+                    "id": "task_001",
+                    "title": "جلسه با مشتری",
+                    "date": "2026-12-19",
+                    "duration_minutes": null,
+                    "priority": "medium",
+                    "deadline": null,
+                    "start_time": "2026-12-19T12:00:00",
+                    "end_time": null,
+                    "is_fixed": true,
+                    "status": "todo"
+                }
+            ],
+            "questions": []
+        },
+        {
+            "id": "T04",
+            "category": "task_extraction",
+            "status": "PASS",
+            "details": {
+                "report_extracted": true,
+                "deadline_is_december_20": true,
+                "start_time_not_invented": true
+            },
+            "raw_model_output": "{\n  \"tasks\": [\n    {\n      \"id\": \"task_001\",\n      \"title\": \"تحویل گزارش مالی\",\n      \"date\": \"2026-12-20\",\n      \"duration_minutes\": null,\n      \"priority\": \"medium\",\n      \"deadline\": \"2026-12-20T00:00:00\",\n      \"start_time\": null,\n      \"end_time\": null,\n      \"is_fixed\": true,\n      \"status\": \"todo\"\n    }\n  ],\n  \"questions\": [],\n  \"needs_clarification\": false\n}",
+            "parsed_tasks": [
+                {
+                    "id": "task_001",
+                    "title": "تحویل گزارش مالی",
+                    "date": null,
+                    "duration_minutes": null,
+                    "priority": "medium",
+                    "deadline": "2026-12-20T00:00:00",
+                    "start_time": null,
+                    "end_time": null,
+                    "is_fixed": false,
+                    "status": "todo"
+                }
+            ],
+            "questions": [
+                "مدت زمان «تحویل گزارش مالی» چقدر است؟",
+                "چه ساعتی می‌خواهید «تحویل گزارش مالی» را انجام دهید؟"
+            ]
+        },
+        {
+            "id": "T05",
+            "category": "task_extraction",
+            "status": "PASS",
+            "details": {
+                "project_extracted": true,
+                "emails_extracted": true,
+                "exercise_extracted": true,
+                "project_priority_high": true,
+                "emails_priority_medium": true,
+                "exercise_priority_low": true
+            },
+            "raw_model_output": "{\n  \"tasks\": [\n    {\n      \"id\": \"task_001\",\n      \"title\": \"تحویل پروژه\",\n      \"date\": \"2026-12-17\",\n      \"duration_minutes\": null,\n      \"priority\": \"high\",\n      \"deadline\": \"2026-12-17T23:59:59\",\n      \"start_time\": null,\n      \"end_time\": null,\n      \"is_fixed\": true,\n      \"status\": \"todo\"\n    },\n    {\n      \"id\": \"task_002\",\n      \"title\": \"بررسی ایمیل‌ها\",\n      \"date\": \"2026-12-17\",\n      \"duration_minutes\": null,\n      \"priority\": \"medium\",\n      \"deadline\": null,\n      \"start_time\": null,\n      \"end_time\": null,\n      \"is_fixed\": false,\n      \"status\": \"todo\"\n    },\n    {\n      \"id\": \"task_003\",\n      \"title\": \"ورزش\",\n      \"date\": \"2026-12-17\",\n      \"duration_minutes\": null,\n      \"priority\": \"low\",\n      \"deadline\": null,\n      \"start_time\": null,\n      \"end_time\": null,\n      \"is_fixed\": false,\n      \"status\": \"todo\"\n    }\n  ],\n  \"questions\": [],\n  \"needs_clarification\": false\n}",
+            "parsed_tasks": [
+                {
+                    "id": "task_001",
+                    "title": "تحویل پروژه",
+                    "date": null,
+                    "duration_minutes": null,
+                    "priority": "high",
+                    "deadline": null,
+                    "start_time": null,
+                    "end_time": null,
+                    "is_fixed": false,
+                    "status": "todo"
+                },
+                {
+                    "id": "task_002",
+                    "title": "بررسی ایمیل‌ها",
+                    "date": null,
+                    "duration_minutes": null,
+                    "priority": "medium",
+                    "deadline": null,
+                    "start_time": null,
+                    "end_time": null,
+                    "is_fixed": false,
+                    "status": "todo"
+                },
+                {
+                    "id": "task_003",
+                    "title": "ورزش",
+                    "date": null,
+                    "duration_minutes": null,
+                    "priority": "low",
+                    "deadline": null,
+                    "start_time": null,
+                    "end_time": null,
+                    "is_fixed": false,
+                    "status": "todo"
+                }
+            ],
+            "questions": [
+                "مدت زمان «تحویل پروژه» چقدر است؟",
+                "چه ساعتی می‌خواهید «تحویل پروژه» را انجام دهید؟",
+                "مدت زمان «بررسی ایمیل‌ها» چقدر است؟",
+                "چه ساعتی می‌خواهید «بررسی ایمیل‌ها» را انجام دهید؟",
+                "مدت زمان «ورزش» چقدر است؟",
+                "چه ساعتی می‌خواهید «ورزش» را انجام دهید؟"
+            ]
+        },
+        {
+            "id": "T06",
+            "category": "clarification",
+            "status": "PASS",
+            "details": {
+                "report_extracted": true,
+                "duration_left_unknown": true,
+                "question_asked": true,
+                "ordinary_task_not_fixed": true
+            },
+            "raw_model_output": "{\n  \"tasks\": [\n    {\n      \"id\": \"task_001\",\n      \"title\": \"نوشتن گزارش پروژه\",\n      \"date\": \"2026-12-18\",\n      \"duration_minutes\": null,\n      \"priority\": \"medium\",\n      \"deadline\": \"2026-12-18\",\n      \"start_time\": null,\n      \"end_time\": null,\n      \"is_fixed\": true,\n      \"status\": \"todo\"\n    }\n  ],\n  \"questions\": [],\n  \"needs_clarification\": false\n}",
+            "parsed_tasks": [
+                {
+                    "id": "task_001",
+                    "title": "نوشتن گزارش پروژه",
+                    "date": "2026-12-18",
+                    "duration_minutes": null,
+                    "priority": "medium",
+                    "deadline": null,
+                    "start_time": null,
+                    "end_time": null,
+                    "is_fixed": false,
+                    "status": "todo"
+                }
+            ],
+            "questions": [
+                "مدت زمان «نوشتن گزارش پروژه» چقدر است؟",
+                "چه ساعتی می‌خواهید «نوشتن گزارش پروژه» را انجام دهید؟"
+            ]
+        },
+        {
+            "id": "T07",
+            "category": "clarification",
+            "status": "PASS",
+            "details": {
+                "meeting_extracted": true,
+                "start_time_left_unknown": true,
+                "question_asked": true
+            },
+            "raw_model_output": "{\n  \"tasks\": [\n    {\n      \"id\": \"task_001\",\n      \"title\": \"جلسه با مدیر\",\n      \"date\": \"2026-12-24\",\n      \"duration_minutes\": null,\n      \"priority\": \"medium\",\n      \"deadline\": null,\n      \"start_time\": null,\n      \"end_time\": null,\n      \"is_fixed\": true,\n      \"status\": \"todo\"\n    }\n  ],\n  \"questions\": [],\n  \"needs_clarification\": false\n}",
+            "parsed_tasks": [
+                {
+                    "id": "task_001",
+                    "title": "جلسه با مدیر",
+                    "date": null,
+                    "duration_minutes": null,
+                    "priority": "medium",
+                    "deadline": null,
+                    "start_time": null,
+                    "end_time": null,
+                    "is_fixed": false,
+                    "status": "todo"
+                }
+            ],
+            "questions": [
+                "تاریخ دقیق و ساعت شروع «جلسه با مدیر» چه زمانی است؟"
+            ]
+        },
+        {
+            "id": "T08",
+            "category": "clarification",
+            "status": "PASS",
+            "details": {
+                "exercise_extracted": true,
+                "start_time_left_unknown": true,
+                "question_asked": true,
+                "ordinary_task_not_fixed": true
+            },
+            "raw_model_output": "{\n  \"tasks\": [\n    {\n      \"id\": \"task_001\",\n      \"title\": \"ورزش کردن\",\n      \"date\": \"2026-12-18\",\n      \"duration_minutes\": null,\n      \"priority\": \"medium\",\n      \"deadline\": null,\n      \"start_time\": null,\n      \"end_time\": null,\n      \"is_fixed\": true,\n      \"status\": \"todo\"\n    }\n  ],\n  \"questions\": [\n    \"ساعت دقیق ورزش کردن چه زمانی است؟\"\n  ],\n  \"needs_clarification\": true\n}",
+            "parsed_tasks": [
+                {
+                    "id": "task_001",
+                    "title": "ورزش کردن",
+                    "date": "2026-12-18",
+                    "duration_minutes": null,
+                    "priority": "medium",
+                    "deadline": null,
+                    "start_time": null,
+                    "end_time": null,
+                    "is_fixed": false,
+                    "status": "todo"
+                }
+            ],
+            "questions": [
+                "ساعت دقیق ورزش کردن چه زمانی است؟",
+                "مدت زمان «ورزش کردن» چقدر است؟",
+                "چه ساعتی می‌خواهید «ورزش کردن» را انجام دهید؟"
+            ]
+        },
+        {
+            "id": "T09",
+            "category": "clarification",
+            "status": "PASS",
+            "details": {
+                "no_tasks_invented": true,
+                "clarification_question_asked": true
+            },
+            "raw_model_output": "{\n  \"tasks\": [],\n  \"questions\": [\n    \"لطفا بفرمایید چه کارهایی را می‌خواهید در برنامه‌تان بگنجانید؟\"\n  ],\n  \"needs_clarification\": true\n}",
+            "parsed_tasks": [],
+            "questions": [
+                "لطفا بفرمایید چه کارهایی را می‌خواهید در برنامه‌تان بگنجانید؟"
+            ]
+        },
+        {
+            "id": "T10",
+            "category": "conflict_detection",
+            "status": "PASS",
+            "details": {
+                "conflict_detected": true
+            },
+            "tool_output": {
+                "has_conflict": true,
+                "message": "تداخل زمانی وجود دارد."
+            }
+        },
+        {
+            "id": "T11",
+            "category": "conflict_detection",
+            "status": "PASS",
+            "details": {
+                "no_conflict_for_adjacent_events": true
+            },
+            "tool_output": {
+                "has_conflict": false,
+                "message": "تداخل زمانی وجود ندارد."
+            }
+        },
+        {
+            "id": "T12",
+            "category": "conflict_detection",
+            "status": "PASS",
+            "details": {
+                "conflict_detected": true
+            },
+            "tool_output": {
+                "has_conflict": true,
+                "message": "تداخل زمانی وجود دارد."
+            }
+        },
+        {
+            "id": "T13",
+            "category": "scheduling",
+            "status": "PASS",
+            "details": {
+                "fixed_meeting_preserved": true,
+                "report_scheduled": true,
+                "no_schedule_conflicts": true
+            },
+            "tool_output": {
+                "schedule": [
+                    {
+                        "id": "task_001",
+                        "title": "جلسه",
+                        "start_time": "2026-12-18T10:00:00",
+                        "end_time": "2026-12-18T11:00:00",
+                        "is_fixed": true,
+                        "priority": "medium"
+                    },
+                    {
+                        "id": "task_002",
+                        "title": "گزارش",
+                        "start_time": "2026-12-18T11:00:00",
+                        "end_time": "2026-12-18T12:30:00",
+                        "is_fixed": false,
+                        "priority": "medium"
+                    }
+                ],
+                "unscheduled": [],
+                "tasks": [
+                    {
+                        "id": "task_001",
+                        "title": "جلسه",
+                        "date": "2026-12-18",
+                        "start_time": "10:00",
+                        "duration_minutes": 60,
+                        "is_fixed": true
+                    },
+                    {
+                        "id": "task_002",
+                        "title": "گزارش",
+                        "date": "2026-12-18",
+                        "duration_minutes": 90,
+                        "is_fixed": false
+                    }
+                ],
+                "error": null
+            }
+        },
+        {
+            "id": "T14",
+            "category": "scheduling",
+            "status": "PASS",
+            "details": {
+                "nothing_scheduled": true,
+                "one_task_unscheduled": true
+            },
+            "tool_output": {
+                "schedule": [],
+                "unscheduled": [
+                    {
+                        "task": "جلسه خارج از ساعات کاری",
+                        "reason": "رویداد ثابت خارج از ساعات کاری است."
+                    }
+                ],
+                "tasks": [
+                    {
+                        "id": "task_001",
+                        "title": "جلسه خارج از ساعات کاری",
+                        "date": "2026-12-18",
+                        "start_time": "19:00",
+                        "duration_minutes": 60,
+                        "is_fixed": true
+                    }
+                ],
+                "error": null
+            }
+        },
+        {
+            "id": "T15",
+            "category": "scheduling",
+            "status": "PASS",
+            "details": {
+                "nothing_scheduled": true,
+                "one_task_unscheduled": true
+            },
+            "tool_output": {
+                "schedule": [],
+                "unscheduled": [
+                    {
+                        "task": "پروژه طولانی",
+                        "reason": "زمان آزاد کافی در ساعات کاری وجود ندارد."
+                    }
+                ],
+                "tasks": [
+                    {
+                        "id": "task_001",
+                        "title": "پروژه طولانی",
+                        "date": "2026-12-18",
+                        "duration_minutes": 600,
+                        "is_fixed": false
+                    }
+                ],
+                "error": null
+            }
+        },
+        {
+            "id": "T16",
+            "category": "scheduling",
+            "status": "PASS",
+            "details": {
+                "meeting_exists": true,
+                "exercise_exists": true,
+                "exercise_before_meeting": true,
+                "meeting_time_preserved": true,
+                "no_schedule_conflicts": true
+            },
+            "tool_output": {
+                "schedule": [
+                    {
+                        "id": "task_002",
+                        "title": "ورزش",
+                        "start_time": "2026-12-18T09:00:00",
+                        "end_time": "2026-12-18T10:00:00",
+                        "is_fixed": false,
+                        "priority": "medium"
+                    },
+                    {
+                        "id": "task_001",
+                        "title": "جلسه",
+                        "start_time": "2026-12-18T11:00:00",
+                        "end_time": "2026-12-18T12:00:00",
+                        "is_fixed": true,
+                        "priority": "medium"
+                    }
+                ],
+                "unscheduled": [],
+                "tasks": [
+                    {
+                        "id": "task_001",
+                        "title": "جلسه",
+                        "date": "2026-12-18",
+                        "start_time": "11:00",
+                        "duration_minutes": 60,
+                        "is_fixed": true
+                    },
+                    {
+                        "id": "task_002",
+                        "title": "ورزش",
+                        "date": "2026-12-18",
+                        "duration_minutes": 60,
+                        "is_fixed": false
+                    }
+                ],
+                "error": null
+            }
+        },
+        {
+            "id": "T17",
+            "category": "memory",
+            "status": "PASS",
+            "details": {
+                "previous_meeting_preserved": true,
+                "previous_report_preserved": true,
+                "new_exercise_added": true,
+                "all_three_tasks_in_memory": true
+            },
+            "responses": [
+                "برنامه پیشنهادی شما:\n- 10:00 تا 11:00: جلسه (ثابت)\n- 11:00 تا 12:30: نوشتن گزارش",
+                "برنامه پیشنهادی شما:\n- 09:00 تا 10:00: ورزش\n- 10:00 تا 11:00: جلسه (ثابت)\n- 11:00 تا 12:30: نوشتن گزارش"
+            ],
+            "stored_tasks": [
+                {
+                    "id": "task_001",
+                    "title": "جلسه",
+                    "date": "2026-12-18",
+                    "duration_minutes": 60,
+                    "priority": "medium",
+                    "deadline": null,
+                    "start_time": "2026-12-18T10:00:00",
+                    "end_time": "2026-12-18T11:00:00",
+                    "is_fixed": true,
+                    "status": "todo"
+                },
+                {
+                    "id": "task_002",
+                    "title": "نوشتن گزارش",
+                    "date": "2026-12-18",
+                    "duration_minutes": 90,
+                    "priority": "medium",
+                    "deadline": null,
+                    "start_time": null,
+                    "end_time": null,
+                    "is_fixed": false,
+                    "status": "todo"
+                },
+                {
+                    "id": "task_003",
+                    "title": "ورزش",
+                    "date": "2026-12-18",
+                    "duration_minutes": 60,
+                    "priority": "medium",
+                    "deadline": null,
+                    "start_time": null,
+                    "end_time": null,
+                    "is_fixed": false,
+                    "status": "todo"
+                }
+            ],
+            "stored_schedule": [
+                {
+                    "id": "task_003",
+                    "title": "ورزش",
+                    "start_time": "2026-12-18T09:00:00",
+                    "end_time": "2026-12-18T10:00:00",
+                    "is_fixed": false,
+                    "priority": "medium"
+                },
+                {
+                    "id": "task_001",
+                    "title": "جلسه",
+                    "start_time": "2026-12-18T10:00:00",
+                    "end_time": "2026-12-18T11:00:00",
+                    "is_fixed": true,
+                    "priority": "medium"
+                },
+                {
+                    "id": "task_002",
+                    "title": "نوشتن گزارش",
+                    "start_time": "2026-12-18T11:00:00",
+                    "end_time": "2026-12-18T12:30:00",
+                    "is_fixed": false,
+                    "priority": "medium"
+                }
+            ]
+        },
+        {
+            "id": "T18",
+            "category": "memory",
+            "status": "PASS",
+            "details": {
+                "fixed_meeting_preserved_in_memory": true,
+                "meeting_still_fixed": true,
+                "meeting_time_still_10_in_memory": true,
+                "exercise_added_to_memory": true,
+                "meeting_in_final_schedule": true,
+                "exercise_in_final_schedule": true,
+                "meeting_still_at_10_in_schedule": true,
+                "schedule_has_no_overlaps": true
+            },
+            "responses": [
+                "برنامه پیشنهادی شما:\n- 10:00 تا 11:00: جلسه ثابت (ثابت) (مدت تخمینی؛ نیازمند تأیید)",
+                "برنامه پیشنهادی شما:\n- 09:00 تا 10:00: ورزش\n- 10:00 تا 11:00: جلسه ثابت (ثابت) (مدت تخمینی؛ نیازمند تأیید)"
+            ],
+            "stored_tasks": [
+                {
+                    "id": "task_001",
+                    "title": "جلسه ثابت",
+                    "date": "2026-12-18",
+                    "duration_minutes": null,
+                    "priority": "medium",
+                    "deadline": null,
+                    "start_time": "2026-12-18T10:00:00",
+                    "end_time": null,
+                    "is_fixed": true,
+                    "status": "todo"
+                },
+                {
+                    "id": "task_002",
+                    "title": "ورزش",
+                    "date": "2026-12-18",
+                    "duration_minutes": 60,
+                    "priority": "medium",
+                    "deadline": null,
+                    "start_time": null,
+                    "end_time": null,
+                    "is_fixed": false,
+                    "status": "todo"
+                }
+            ],
+            "stored_schedule": [
+                {
+                    "id": "task_002",
+                    "title": "ورزش",
+                    "start_time": "2026-12-18T09:00:00",
+                    "end_time": "2026-12-18T10:00:00",
+                    "is_fixed": false,
+                    "priority": "medium"
+                },
+                {
+                    "id": "task_001",
+                    "title": "جلسه ثابت",
+                    "start_time": "2026-12-18T10:00:00",
+                    "end_time": "2026-12-18T11:00:00",
+                    "is_fixed": true,
+                    "priority": "medium",
+                    "duration_estimated": true
+                }
+            ]
+        },
+        {
+            "id": "T19",
+            "category": "memory",
+            "status": "PASS",
+            "details": {
+                "one_task_restored": true,
+                "task_title_preserved": true
+            }
+        },
+        {
+            "id": "T20",
+            "category": "memory",
+            "status": "PASS",
+            "details": {
+                "memory_a_has_own_task": true,
+                "memory_b_has_own_task": true,
+                "memories_are_isolated": true
+            }
+        }
+    ]
+}

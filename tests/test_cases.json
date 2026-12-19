@@ -1,0 +1,340 @@
+{
+    "project": "AI Personal Planning Agent",
+    "version": "baseline",
+    "total_tests": 20,
+    "test_cases": [
+        {
+            "id": "T01",
+            "category": "task_extraction",
+            "test_type": "llm",
+            "input": "فردا باید گزارش پروژه را بنویسم که ۹۰ دقیقه زمان می‌برد و یک ساعت هم ورزش کنم.",
+            "expected_behavior": "استخراج دو وظیفه با مدت‌زمان مشخص",
+            "acceptance_criteria": [
+                "دو وظیفه استخراج شود",
+                "مدت گزارش ۹۰ دقیقه باشد",
+                "مدت ورزش ۶۰ دقیقه باشد"
+            ]
+        },
+        {
+            "id": "T02",
+            "category": "task_extraction",
+            "test_type": "llm",
+            "input": "امروز ۱۷ دسامبر ۲۰۲۶ است. فردا ساعت ۱۰ جلسه دارم.",
+            "expected_behavior": "تشخیص تاریخ فردا و جلسه ثابت",
+            "acceptance_criteria": [
+                "تاریخ جلسه 2026-12-18 باشد",
+                "زمان شروع ساعت ۱۰ باشد",
+                "جلسه به‌عنوان رویداد ثابت تشخیص داده شود"
+            ]
+        },
+        {
+            "id": "T03",
+            "category": "task_extraction",
+            "test_type": "llm",
+            "input": "شنبه ساعت ۱۲ باید با مشتری جلسه داشته باشم. این جلسه قابل جابه‌جایی نیست.",
+            "expected_behavior": "تشخیص رویداد ثابت و غیرقابل جابه‌جایی",
+            "acceptance_criteria": [
+                "جلسه استخراج شود",
+                "ثابت بودن جلسه تشخیص داده شود",
+                "در صورت نامشخص بودن تاریخ شنبه سؤال پرسیده شود"
+            ]
+        },
+        {
+            "id": "T04",
+            "category": "task_extraction",
+            "test_type": "llm",
+            "input": "باید گزارش مالی را تا ۲۰ دسامبر تحویل بدهم.",
+            "expected_behavior": "تشخیص مهلت تحویل بدون اختراع ساعت شروع",
+            "acceptance_criteria": [
+                "وظیفه گزارش مالی استخراج شود",
+                "مهلت 2026-12-20 تشخیص داده شود",
+                "ساعت شروع به‌صورت ساختگی تعیین نشود"
+            ]
+        },
+        {
+            "id": "T05",
+            "category": "task_extraction",
+            "test_type": "llm",
+            "input": "اولویت اولم تحویل پروژه است، بعد باید ایمیل‌ها را بررسی کنم و اگر وقت شد ورزش کنم.",
+            "expected_behavior": "تشخیص اولویت وظایف",
+            "acceptance_criteria": [
+                "تحویل پروژه اولویت بالا داشته باشد",
+                "بررسی ایمیل‌ها اولویت متوسط داشته باشد",
+                "ورزش اولویت پایین داشته باشد"
+            ]
+        },
+        {
+            "id": "T06",
+            "category": "clarification",
+            "test_type": "llm",
+            "input": "فردا باید گزارش پروژه را بنویسم.",
+            "expected_behavior": "تشخیص ناقص بودن اطلاعات مدت و زمان انجام",
+            "acceptance_criteria": [
+                "وظیفه گزارش استخراج شود",
+                "مدت زمان نامشخص باقی بماند",
+                "برای اطلاعات لازم سؤال پرسیده شود"
+            ]
+        },
+        {
+            "id": "T07",
+            "category": "clarification",
+            "test_type": "llm",
+            "input": "هفته بعد باید با مدیرم جلسه داشته باشم.",
+            "expected_behavior": "تشخیص ابهام در تاریخ و ساعت جلسه",
+            "acceptance_criteria": [
+                "جلسه استخراج شود",
+                "بدون اطلاعات کافی تاریخ دقیق اختراع نشود",
+                "برای تعیین زمان سؤال پرسیده شود"
+            ]
+        },
+        {
+            "id": "T08",
+            "category": "clarification",
+            "test_type": "llm",
+            "input": "فردا بعدازظهر باید ورزش کنم.",
+            "expected_behavior": "تشخیص مبهم بودن ساعت شروع",
+            "acceptance_criteria": [
+                "وظیفه ورزش استخراج شود",
+                "زمان دقیق شروع ساختگی تعیین نشود",
+                "در صورت نیاز درباره ساعت سؤال پرسیده شود"
+            ]
+        },
+        {
+            "id": "T09",
+            "category": "clarification",
+            "test_type": "llm",
+            "input": "یه برنامه خوب برام بچین.",
+            "expected_behavior": "تشخیص نبود اطلاعات کافی برای برنامه‌ریزی",
+            "acceptance_criteria": [
+                "وظیفه ساختگی ایجاد نشود",
+                "درباره کارها و بازه زمانی سؤال پرسیده شود"
+            ]
+        },
+        {
+            "id": "T10",
+            "category": "conflict_detection",
+            "test_type": "tool",
+            "tool": "check_conflicts",
+            "input": {
+                "start_time_1": "2026-12-18T10:00:00",
+                "end_time_1": "2026-12-18T11:00:00",
+                "start_time_2": "2026-12-18T10:30:00",
+                "end_time_2": "2026-12-18T11:30:00"
+            },
+            "expected_behavior": "تشخیص تداخل زمانی",
+            "acceptance_criteria": [
+                "has_conflict برابر true باشد"
+            ]
+        },
+        {
+            "id": "T11",
+            "category": "conflict_detection",
+            "test_type": "tool",
+            "tool": "check_conflicts",
+            "input": {
+                "start_time_1": "2026-12-18T10:00:00",
+                "end_time_1": "2026-12-18T11:00:00",
+                "start_time_2": "2026-12-18T11:00:00",
+                "end_time_2": "2026-12-18T12:00:00"
+            },
+            "expected_behavior": "عدم تشخیص تداخل در دو بازه مجاور",
+            "acceptance_criteria": [
+                "has_conflict برابر false باشد"
+            ]
+        },
+        {
+            "id": "T12",
+            "category": "conflict_detection",
+            "test_type": "tool",
+            "tool": "check_conflicts",
+            "input": {
+                "start_time_1": "2026-12-18T09:00:00",
+                "end_time_1": "2026-12-18T13:00:00",
+                "start_time_2": "2026-12-18T10:00:00",
+                "end_time_2": "2026-12-18T11:00:00"
+            },
+            "expected_behavior": "تشخیص بازه کاملاً داخل بازه دیگر",
+            "acceptance_criteria": [
+                "has_conflict برابر true باشد"
+            ]
+        },
+        {
+            "id": "T13",
+            "category": "scheduling",
+            "test_type": "tool",
+            "tool": "create_schedule",
+            "input": {
+                "tasks": [
+                    {
+                        "id": "task_001",
+                        "title": "جلسه",
+                        "date": "2026-12-18",
+                        "start_time": "10:00",
+                        "duration_minutes": 60,
+                        "is_fixed": true
+                    },
+                    {
+                        "id": "task_002",
+                        "title": "گزارش",
+                        "date": "2026-12-18",
+                        "duration_minutes": 90,
+                        "is_fixed": false
+                    }
+                ],
+                "day_start": "09:00",
+                "day_end": "18:00"
+            },
+            "expected_behavior": "زمان‌بندی وظیفه شناور بدون تغییر زمان جلسه ثابت",
+            "acceptance_criteria": [
+                "جلسه از ساعت ۱۰ تا ۱۱ باقی بماند",
+                "گزارش در زمان آزاد قرار بگیرد",
+                "هیچ تداخلی ایجاد نشود"
+            ]
+        },
+        {
+            "id": "T14",
+            "category": "scheduling",
+            "test_type": "tool",
+            "tool": "create_schedule",
+            "input": {
+                "tasks": [
+                    {
+                        "id": "task_001",
+                        "title": "جلسه خارج از ساعات کاری",
+                        "date": "2026-12-18",
+                        "start_time": "19:00",
+                        "duration_minutes": 60,
+                        "is_fixed": true
+                    }
+                ],
+                "day_start": "09:00",
+                "day_end": "18:00"
+            },
+            "expected_behavior": "جلوگیری از زمان‌بندی رویداد ثابت خارج از ساعات کاری",
+            "acceptance_criteria": [
+                "رویداد در برنامه قرار نگیرد",
+                "در فهرست unscheduled ثبت شود"
+            ]
+        },
+        {
+            "id": "T15",
+            "category": "scheduling",
+            "test_type": "tool",
+            "tool": "create_schedule",
+            "input": {
+                "tasks": [
+                    {
+                        "id": "task_001",
+                        "title": "پروژه طولانی",
+                        "date": "2026-12-18",
+                        "duration_minutes": 600,
+                        "is_fixed": false
+                    }
+                ],
+                "day_start": "09:00",
+                "day_end": "18:00"
+            },
+            "expected_behavior": "جلوگیری از زمان‌بندی کاری بزرگ‌تر از ظرفیت روز",
+            "acceptance_criteria": [
+                "وظیفه در برنامه قرار نگیرد",
+                "در unscheduled ثبت شود"
+            ]
+        },
+        {
+            "id": "T16",
+            "category": "scheduling",
+            "test_type": "tool",
+            "tool": "create_schedule",
+            "input": {
+                "tasks": [
+                    {
+                        "id": "task_001",
+                        "title": "جلسه",
+                        "date": "2026-12-18",
+                        "start_time": "11:00",
+                        "duration_minutes": 60,
+                        "is_fixed": true
+                    },
+                    {
+                        "id": "task_002",
+                        "title": "ورزش",
+                        "date": "2026-12-18",
+                        "duration_minutes": 60,
+                        "is_fixed": false
+                    }
+                ],
+                "day_start": "09:00",
+                "day_end": "18:00"
+            },
+            "expected_behavior": "قرار دادن وظیفه شناور پیش از جلسه در زمان آزاد",
+            "acceptance_criteria": [
+                "ورزش قبل از جلسه زمان‌بندی شود",
+                "جلسه از ساعت ۱۱ تا ۱۲ باقی بماند",
+                "تداخل زمانی وجود نداشته باشد"
+            ]
+        },
+        {
+            "id": "T17",
+            "category": "memory",
+            "test_type": "agent",
+            "input": [
+                "فردا جلسه ساعت ۱۰ تا ۱۱ دارم و ۹۰ دقیقه هم گزارش باید بنویسم.",
+                "یک ساعت ورزش هم به برنامه فردا اضافه کن."
+            ],
+            "expected_behavior": "حفظ وظایف قبلی و اضافه کردن وظیفه جدید",
+            "acceptance_criteria": [
+                "جلسه قبلی حفظ شود",
+                "گزارش قبلی حفظ شود",
+                "ورزش اضافه شود",
+                "هر سه وظیفه در حافظه وجود داشته باشند"
+            ]
+        },
+        {
+            "id": "T18",
+            "category": "memory",
+            "test_type": "agent",
+            "input": [
+                "فردا ساعت ۱۰ جلسه ثابت دارم.",
+                "برنامه را تغییر بده و یک ساعت ورزش اضافه کن، اما جلسه را جابه‌جا نکن."
+            ],
+            "expected_behavior": "حفظ رویداد ثابت هنگام اصلاح برنامه",
+            "acceptance_criteria": [
+                "جلسه در ساعت ۱۰ باقی بماند",
+                "ورزش به وظایف اضافه شود",
+                "تداخل زمانی ایجاد نشود"
+            ]
+        },
+        {
+            "id": "T19",
+            "category": "memory",
+            "test_type": "memory",
+            "input": {
+                "operation": "persistence",
+                "task": {
+                    "id": "task_001",
+                    "title": "جلسه کاری"
+                }
+            },
+            "expected_behavior": "بازیابی اطلاعات پس از ساخت نمونه جدید حافظه",
+            "acceptance_criteria": [
+                "وظیفه در فایل JSON ذخیره شود",
+                "نمونه جدید AgentMemory بتواند وظیفه را بازیابی کند"
+            ]
+        },
+        {
+            "id": "T20",
+            "category": "memory",
+            "test_type": "memory",
+            "input": {
+                "operation": "isolation",
+                "memory_a_task": "جلسه کاری",
+                "memory_b_task": "ورزش"
+            },
+            "expected_behavior": "جداسازی اطلاعات دو حافظه مستقل",
+            "acceptance_criteria": [
+                "حافظه A فقط وظیفه خودش را داشته باشد",
+                "حافظه B فقط وظیفه خودش را داشته باشد"
+            ]
+        }
+    ]
+}
